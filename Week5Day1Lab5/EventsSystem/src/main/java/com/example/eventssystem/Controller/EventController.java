@@ -19,6 +19,7 @@ public class EventController {
 
     @PostMapping("/add")
     public ApiResponse addEvent(@RequestBody Event event){
+        event.setStartDate(LocalDateTime.now());
         events.add(event);
         return new ApiResponse("Event added successfully");
     }
@@ -53,3 +54,4 @@ public class EventController {
 
 
 }
+
